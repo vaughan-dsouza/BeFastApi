@@ -1,0 +1,32 @@
+### Create a user
+POST http://localhost:4000/users
+Content-Type: application/json
+
+{
+  "name": "admin2",
+  "password": "123445",
+  "role": "admin"
+}
+
+### Login
+POST http://localhost:4000/users/login
+Content-Type: application/json
+
+{
+  "name": "admin2",
+  "password": "123445"
+}
+
+### Get my posts
+GET http://localhost:4000/posts
+
+### Create post (requires admin)
+POST http://localhost:4000/posts
+Content-Type: application/json
+
+{
+  "title": "My second post"
+}
+
+### Logout
+POST http://localhost:4000/users/logout

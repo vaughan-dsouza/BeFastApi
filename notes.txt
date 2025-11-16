@@ -1,0 +1,17 @@
+python -m venv .venv
+source .venv/bin/activate //linus or mac
+.venv\Scripts\activate //windows
+python -m pip install --upgrade pip
+uvicorn app.main:app --reload
+python -m app.main
+
+//use pydantic
+//cors will behave differently for actual websites hosted on different host so:
+response.set_cookie(
+    "accessToken",
+    access_token,
+    httponly=True,
+    secure=True,
+    samesite="none" //SameSite=None requires secure=True (HTTPS)
+)
+ for access and refresh token depending.
