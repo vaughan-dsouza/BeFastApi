@@ -4,6 +4,8 @@ source .venv/bin/activate //linus or mac
 python -m pip install --upgrade pip
 uvicorn app.main:app --reload
 python -m app.main
+pip freeze > requirements.txt
+pip install -r requirements.txt
 
 //use pydantic
 //cors will behave differently for actual websites hosted on different host so:
@@ -14,4 +16,7 @@ response.set_cookie(
     secure=True,
     samesite="none" //SameSite=None requires secure=True (HTTPS)
 )
- for access and refresh token depending.
+for access and refresh token, depending.
+
+//implement pgsql (optional)
+//implement alembic

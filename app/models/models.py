@@ -1,5 +1,6 @@
 from typing import Optional, List
 from sqlmodel import SQLModel, Field, Relationship
+from datetime import datetime, timedelta
 
 '''table=True
 Makes the class a real database table. Without it, it's just a data model (like Pydantic).
@@ -42,3 +43,20 @@ class Post(SQLModel, table=True):
         # sa_column_kwargs={"ondelete": "CASCADE"}
     )
     user: Optional[User] = Relationship(back_populates="posts")
+
+class RefreshToken(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True)
+    token_hash: str  # store SHA256(token) hex
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    expires_at: datetime
+    revoked: bool = Field(default=False)
+
+class PasswordReset(SQLModel, table=True):
+    id: Optional[int] = Field(default=None, primary_key=True)
+    user_id: int = Field(foreign_key="user.id", index=True)
+    token_hash: str
+    created_at: datetime = Field(default_factory=datetime.utcnow)
+    expires_at: datetime
+    used: bool = Field(default=False)
+    
